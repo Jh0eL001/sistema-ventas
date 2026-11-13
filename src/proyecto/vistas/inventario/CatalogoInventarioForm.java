@@ -17,7 +17,7 @@ import proyecto.modelos.Movimiento;
  * @author Legion
  */
 public class CatalogoInventarioForm extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CatalogoInventarioForm.class.getName());
 
     /**
@@ -31,7 +31,7 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
         setLocationRelativeTo(null); // Centra la ventana
         cargarTabla(); // Llama al método para llenar la tabla al inicio
     }
-    
+
     private void cargarTabla() {
         DefaultTableModel modelo = (DefaultTableModel) tblCatalogo.getModel();
         modelo.setRowCount(0); // Limpia la tabla antes de cargar
@@ -49,6 +49,7 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
             });
         }
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -67,6 +68,8 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
         cboTipoMovimiento = new javax.swing.JComboBox<>();
         btnRegistrarMovimiento = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
+        btnVerHistorial = new javax.swing.JButton();
+        btnVerAlertas = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -105,6 +108,16 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
         jLabel3.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel3.setText("Catálogo Y Control de Kardex");
 
+        btnVerHistorial.setBackground(new java.awt.Color(153, 204, 255));
+        btnVerHistorial.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnVerHistorial.setText("Ver Historial");
+        btnVerHistorial.addActionListener(this::btnVerHistorialActionPerformed);
+
+        btnVerAlertas.setBackground(new java.awt.Color(255, 204, 204));
+        btnVerAlertas.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnVerAlertas.setText("Ver Alertas De Reposicion");
+        btnVerAlertas.addActionListener(this::btnVerAlertasActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -113,23 +126,26 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
                 .addGap(66, 66, 66)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 437, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(263, 263, 263))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jScrollPane1)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 77, Short.MAX_VALUE)
-                                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txtMotivo, javax.swing.GroupLayout.DEFAULT_SIZE, 220, Short.MAX_VALUE)
+                                    .addComponent(txtMotivo, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(34, 34, 34)
                                 .addComponent(cboTipoMovimiento, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnRegistrarMovimiento, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(12, 12, 12)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(btnVerHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(btnRegistrarMovimiento, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(btnVerAlertas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                         .addGap(73, 73, 73))))
         );
         layout.setVerticalGroup(
@@ -139,21 +155,30 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(65, 65, 65)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel1)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(2, 2, 2)
+                                .addComponent(jLabel1))
                             .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel2)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(2, 2, 2)
+                                .addComponent(jLabel2))
                             .addComponent(txtMotivo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(cboTipoMovimiento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(cboTipoMovimiento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(1, 1, 1))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(8, 8, 8)
-                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, 34, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnRegistrarMovimiento, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(49, 49, 49)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 154, Short.MAX_VALUE)
-                .addGap(24, 24, 24))
+                        .addComponent(btnRegistrarMovimiento, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnVerHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnVerAlertas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addGap(27, 27, 27)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 153, Short.MAX_VALUE)
+                .addGap(45, 45, 45))
         );
 
         pack();
@@ -190,20 +215,20 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
         try {
             cantidad = Integer.parseInt(cantidadTexto);
             if (cantidad <= 0) {
-                 JOptionPane.showMessageDialog(this, "La cantidad debe ser mayor a 0.", "Error", JOptionPane.ERROR_MESSAGE);
-                 return;
+                JOptionPane.showMessageDialog(this, "La cantidad debe ser mayor a 0.", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
             }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "La cantidad debe ser un número entero válido.", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
-        
+
         // REGLA DE NEGOCIO: Exigir motivo para mermas y salidas
         if ((tipoMovimiento.equals("Merma") || tipoMovimiento.equals("Salida")) && motivo.isEmpty()) {
-             JOptionPane.showMessageDialog(this, "Debe ingresar un motivo obligatorio para mermas o salidas.", "Regla de Negocio", JOptionPane.WARNING_MESSAGE);
-             return;
+            JOptionPane.showMessageDialog(this, "Debe ingresar un motivo obligatorio para mermas o salidas.", "Regla de Negocio", JOptionPane.WARNING_MESSAGE);
+            return;
         }
-        
+
         // Si es entrada y no hay motivo, ponemos uno por defecto
         if (tipoMovimiento.equals("Entrada") && motivo.isEmpty()) {
             motivo = "Ingreso de stock inicial";
@@ -222,6 +247,28 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Error al registrar el movimiento en la base de datos.", "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnRegistrarMovimientoActionPerformed
+
+    private void btnVerHistorialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerHistorialActionPerformed
+        int filaSeleccionada = tblCatalogo.getSelectedRow();
+        if (filaSeleccionada == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Seleccione un producto del catálogo para ver su historial.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Obtener el ID y el Nombre del producto seleccionado en la tabla
+        int productoId = (int) tblCatalogo.getValueAt(filaSeleccionada, 0);
+        String nombreProducto = tblCatalogo.getValueAt(filaSeleccionada, 2).toString();
+
+        // Abrir la nueva ventana pasándole los datos
+        HistorialMovimientosForm historialForm = new HistorialMovimientosForm(productoId, nombreProducto);
+        historialForm.setVisible(true);
+    }//GEN-LAST:event_btnVerHistorialActionPerformed
+
+    private void btnVerAlertasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerAlertasActionPerformed
+        // TODO add your handling code here:
+        AlertasStockForm alertasForm = new AlertasStockForm();
+        alertasForm.setVisible(true);
+    }//GEN-LAST:event_btnVerAlertasActionPerformed
 
     /**
      * @param args the command line arguments
@@ -250,6 +297,8 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnRegistrarMovimiento;
+    private javax.swing.JButton btnVerAlertas;
+    private javax.swing.JButton btnVerHistorial;
     private javax.swing.JComboBox<String> cboTipoMovimiento;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
