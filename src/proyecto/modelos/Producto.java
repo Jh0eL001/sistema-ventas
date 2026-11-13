@@ -1,5 +1,7 @@
 package proyecto.modelos;
 
+import java.math.BigDecimal;
+
 public class Producto {
 
     private int id;
@@ -19,7 +21,7 @@ public class Producto {
     public Producto() {
     }
 
-    public Producto(int cajaId, int categoriaID, String codigo, String nombre, String material, double peso, String calidad, double costo, double precio, String foto, String estado) {
+    public Producto(int cajaId, int categoriaId, String codigo, String nombre, String material, double peso, String calidad, double costo, double precio, String foto, String estado) {
         this.cajaId = cajaId;
         this.categoriaId = categoriaId;
         this.codigo = codigo;
@@ -31,6 +33,13 @@ public class Producto {
         this.precio = precio;
         this.foto = foto;
         this.estado = estado;
+    }
+
+    public Producto(int id, String nombre, int stock, BigDecimal precio) {
+        this.id = id;
+        this.nombre = nombre;
+        this.stockCalculado = stock;
+        this.precio = precio != null ? precio.doubleValue() : 0.0;
     }
 
     public int getId() {
@@ -113,6 +122,10 @@ public class Producto {
         this.precio = precio;
     }
 
+    public void setPrecio(BigDecimal precio) {
+        this.precio = precio != null ? precio.doubleValue() : 0.0;
+    }
+
     public String getFoto() {
         return foto;
     }
@@ -135,5 +148,13 @@ public class Producto {
 
     public void setStockCalculado(int stockCalculado) {
         this.stockCalculado = stockCalculado;
+    }
+
+    public int getStock() {
+        return stockCalculado;
+    }
+
+    public void setStock(int stock) {
+        this.stockCalculado = stock;
     }
 }
