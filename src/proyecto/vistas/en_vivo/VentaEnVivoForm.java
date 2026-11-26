@@ -12,45 +12,15 @@ import proyecto.modelos.Live;
 
 public class VentaEnVivoForm extends javax.swing.JFrame {
 
-          private List<Live> listaLives = new ArrayList<>();
-    private DefaultTableModel modeloCatalogo;
-    private DefaultTableModel modeloCarrito;
+              private List<Live> listaLives = new ArrayList<>();
+    private BigDecimal descuentoCupon = BigDecimal.ZERO; 
+    
     /**
      */
     public VentaEnVivoForm() {
     initComponents();
     
-    modeloCatalogo = new javax.swing.table.DefaultTableModel(
-        new Object[][]{}, 
-        new String[]{"ID", "Código", "Nombre", "Material", "Precio", "Stock"}
-    ) {
-        boolean[] canEdit = new boolean[]{false, false, false, false, false, false};
-        public boolean isCellEditable(int rowIndex, int columnIndex) {
-            return canEdit[columnIndex];
-        }
-    };
-    tblCatalogo.setModel(modeloCatalogo);
-    tblCatalogo.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-
-    modeloCarrito = new javax.swing.table.DefaultTableModel(
-    new Object[][]{}, 
-    new String[]{"Nombre", "Cantidad", "Precio Unit.", "Subtotal", "Tipo", "Seleccionar"}
-) {
-    boolean[] canEdit = new boolean[]{false, false, false, false, false, true};
-    Class[] columnTypes = new Class[]{
-        Object.class, Object.class, Object.class, Object.class, Object.class, Boolean.class
-    };
-    
-    public boolean isCellEditable(int rowIndex, int columnIndex) {
-        return canEdit[columnIndex];
-    }
-    
-    public Class<?> getColumnClass(int columnIndex) {
-        return columnTypes[columnIndex];
-    }
-};
-tblCarrito.setModel(modeloCarrito);
-tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+  
     cargarLives();
      new VentaDAO().liberarApartadosVencidos(); 
     cargarCatalogo("");
@@ -103,8 +73,11 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
         txtPromocion = new javax.swing.JTextField();
         btnConfirmarApartados = new javax.swing.JButton();
         btnSeleccionarTodos = new javax.swing.JButton();
+        btnAplicarCupon = new javax.swing.JButton();
+        txtCodigoCupon = new javax.swing.JTextField();
+        lblDescuento = new javax.swing.JTextField();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         btnProcesar.setText("Procesar Carrito");
         btnProcesar.addActionListener(new java.awt.event.ActionListener() {
@@ -182,16 +155,7 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
 
         tblCarrito.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+
             },
             new String [] {
                 "Nombre", "Cantidad", "Precio Unit. ", "Subtotal", "Tipo", "Seleccionar"
@@ -228,6 +192,15 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
             }
         });
 
+        btnAplicarCupon.setText("Aplicar cupon");
+        btnAplicarCupon.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAplicarCuponActionPerformed(evt);
+            }
+        });
+
+        lblDescuento.setText("Descuento: Bs. 0.00");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -243,20 +216,22 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
                                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(36, 36, 36)
                                 .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 66, Short.MAX_VALUE)
                                 .addComponent(btnAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(67, 67, 67)
                                 .addComponent(btnQuitar))
                             .addComponent(jScrollPane3)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                                 .addComponent(jLabel2)
-                                .addGap(83, 83, 83)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(cboLives, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(layout.createSequentialGroup()
+                                        .addGap(83, 83, 83)
                                         .addComponent(txtBuscador, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addGap(61, 61, 61)
-                                        .addComponent(btnBuscar))))
+                                        .addComponent(btnBuscar))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(67, 67, 67)
+                                        .addComponent(cboLives, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE))))
                             .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnProcesar)
                             .addGroup(layout.createSequentialGroup()
@@ -272,15 +247,27 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
                                         .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addGap(43, 43, 43)))
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txtPromocion, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(layout.createSequentialGroup()
                                         .addComponent(cboTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                         .addComponent(btnSeleccionarTodos)
-                                        .addGap(33, 33, 33)
-                                        .addComponent(btnConfirmarApartados)
-                                        .addGap(15, 15, 15))))))
+                                        .addGap(33, 33, 33))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(lblTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGroup(layout.createSequentialGroup()
+                                                .addComponent(txtPromocion, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addGap(93, 93, 93)
+                                                .addComponent(btnAplicarCupon)
+                                                .addGap(18, 18, 18)
+                                                .addComponent(txtCodigoCupon, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(btnConfirmarApartados)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(6, 6, 6)
+                                        .addComponent(lblDescuento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(15, 15, 15))))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(273, 273, 273)
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -316,17 +303,20 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
                     .addComponent(cboTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnConfirmarApartados)
                     .addComponent(btnSeleccionarTodos))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
-                    .addComponent(txtPromocion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(12, 12, 12)
+                    .addComponent(txtPromocion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnAplicarCupon)
+                    .addComponent(txtCodigoCupon, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblDescuento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(11, 11, 11)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel4))
                 .addGap(31, 31, 31)
                 .addComponent(btnProcesar)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(12, Short.MAX_VALUE))
         );
 
         pack();
@@ -341,39 +331,53 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
         }
     }
 
-    private void cargarCatalogo(String filtro) {
-         modeloCatalogo.setRowCount(0);
-        Object[][] productos = new VentaDAO().buscarProductos(filtro);
-        for (Object[] p : productos) { modeloCatalogo.addRow(p); }
+        private void cargarCatalogo(String filtro) {
+        DefaultTableModel modelo = (DefaultTableModel) tblCatalogo.getModel();
+        modelo.setRowCount(0);
+        
+        int idLive = 0;
+        if (cboLives.getSelectedIndex() >= 0) {
+            idLive = listaLives.get(cboLives.getSelectedIndex()).getId();
+        }
+        
+        Object[][] productos = new VentaDAO().buscarProductos(filtro, idLive);
+        for (Object[] p : productos) { 
+            modelo.addRow(p); 
+        }
     }
 
     private void calcularTotal() {
-    BigDecimal total = BigDecimal.ZERO;
-    for (int i = 0; i < modeloCarrito.getRowCount(); i++) {
-        Object tipoObj = modeloCarrito.getValueAt(i, 4);  
-        if (tipoObj != null && tipoObj.toString().equals("VENTA")) {  
-            Object obj = modeloCarrito.getValueAt(i, 3);
-            if (obj != null && !obj.toString().trim().isEmpty()) {
-                try {
-                    total = total.add(new BigDecimal(obj.toString()));
-                } catch (NumberFormatException e) { }
+         BigDecimal subtotal = BigDecimal.ZERO;
+        DefaultTableModel modelo = (DefaultTableModel) tblCarrito.getModel();
+        
+        for (int i = 0; i < modelo.getRowCount(); i++) {
+            Object tipoObj = modelo.getValueAt(i, 4);
+            if (tipoObj != null && tipoObj.toString().equals("VENTA")) {  
+                Object obj = modelo.getValueAt(i, 3);
+                if (obj != null && !obj.toString().trim().isEmpty()) {
+                    try {
+                        subtotal = subtotal.add(new BigDecimal(obj.toString()));
+                    } catch (NumberFormatException e) { }
+                }
             }
         }
-    }
-    lblTotal.setText("Bs. " + total.toString());
-
-
+        
+        BigDecimal totalFinal = subtotal.subtract(descuentoCupon);
+        if (totalFinal.compareTo(BigDecimal.ZERO) < 0) totalFinal = BigDecimal.ZERO;
+        
+        lblTotal.setText("Bs. " + totalFinal.toString());
+    
     
     }   
     
     private void btnProcesarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProcesarActionPerformed
+        DefaultTableModel modeloCarrito = (DefaultTableModel) tblCarrito.getModel(); // ✅ AGREGADO
+        
         if (modeloCarrito.getRowCount() == 0) { 
-            javax.swing.JOptionPane.showMessageDialog(this, "El carrito está vacío"); 
-            return; 
+            javax.swing.JOptionPane.showMessageDialog(this, "El carrito está vacío"); return; 
         }
         if (cboLives.getSelectedIndex() == -1) { 
-            javax.swing.JOptionPane.showMessageDialog(this, "Selecciona un live"); 
-            return; 
+            javax.swing.JOptionPane.showMessageDialog(this, "Selecciona un live"); return; 
         }
 
         List<int[]> filasVenta = new ArrayList<>();
@@ -381,11 +385,8 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
         
         for (int i = 0; i < modeloCarrito.getRowCount(); i++) {
             String tipo = modeloCarrito.getValueAt(i, 4).toString();
-            if (tipo.equals("VENTA")) {
-                filasVenta.add(new int[]{i});
-            } else if (tipo.equals("APARTADO")) {
-                filasApartado.add(new int[]{i});
-            }
+            if (tipo.equals("VENTA")) filasVenta.add(new int[]{i});
+            else if (tipo.equals("APARTADO")) filasApartado.add(new int[]{i});
         }
 
         StringBuilder factura = new StringBuilder();
@@ -393,15 +394,12 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
         factura.append("       FACTURA DE VENTA EN VIVO\n");
         factura.append("═══════════════════════════════\n\n");
         factura.append("Live: ").append(cboLives.getSelectedItem()).append("\n");
-        factura.append("Fecha: ").append(java.time.LocalDateTime.now().format(
-            java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))).append("\n\n");
+        factura.append("Fecha: ").append(java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))).append("\n\n");
         
         BigDecimal subtotalVenta = BigDecimal.ZERO;
         if (!filasVenta.isEmpty()) {
             factura.append("── PRODUCTOS EN VENTA ──────────\n");
             factura.append(String.format("%-20s %5s %10s %10s\n", "Producto", "Cant", "P.Unit", "Subtotal"));
-            factura.append("───────────────────────────────\n");
-            
             for (int[] fila : filasVenta) {
                 int i = fila[0];
                 String nombre = modeloCarrito.getValueAt(i, 0).toString();
@@ -412,7 +410,6 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
                 factura.append(String.format("%-20s %5d %10.2f %10.2f\n", nombre, cantidad, precio, sub));
             }
         }
-        
         if (!filasApartado.isEmpty()) {
             factura.append("\n── PRODUCTOS APARTADOS (15 min) ──\n");
             for (int[] fila : filasApartado) {
@@ -421,34 +418,19 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
                 int cantidad = Integer.parseInt(modeloCarrito.getValueAt(i, 1).toString());
                 factura.append(String.format("• %s x %d\n", nombre, cantidad));
             }
-            factura.append("(Se liberarán automáticamente si no se confirman en 15 min)\n");
         }
         
         BigDecimal descuento = BigDecimal.ZERO;
         try { descuento = new BigDecimal(txtPromocion.getText().trim()); } catch (Exception e) { }
-        BigDecimal totalFinal = subtotalVenta.subtract(descuento);
+        BigDecimal totalFinal = subtotalVenta.subtract(descuento).subtract(descuentoCupon);
+        if (totalFinal.compareTo(BigDecimal.ZERO) < 0) totalFinal = BigDecimal.ZERO;
         
-        factura.append("\n═══════════════════════════════\n");
-        if (!filasVenta.isEmpty()) {
-            factura.append(String.format("%-35s %10.2f\n", "Subtotal VENTAS:", subtotalVenta));
-        }
-        if (!filasApartado.isEmpty()) {
-            factura.append(String.format("%-35s %10d\n", "Productos APARTADOS:", filasApartado.size()));
-        }
-        factura.append(String.format("%-35s %10.2f\n", "Descuento (Promoción):", descuento));
-        factura.append("═══════════════════════════════\n");
         factura.append(String.format("%-35s %10.2f\n", "TOTAL A PAGAR:", totalFinal));
         factura.append("═══════════════════════════════\n");
 
         Object[] opciones = {"Sí, procesar", "No, cancelar"};
-        int confirmacion = javax.swing.JOptionPane.showOptionDialog(
-            this, factura.toString(), "Confirmar Compra", 
-            javax.swing.JOptionPane.DEFAULT_OPTION, 
-            javax.swing.JOptionPane.INFORMATION_MESSAGE,
-            null, opciones, opciones[0]
-        );
-        
-        if (confirmacion != 0) { return; } 
+        int confirmacion = javax.swing.JOptionPane.showOptionDialog(this, factura.toString(), "Confirmar Compra", javax.swing.JOptionPane.DEFAULT_OPTION, javax.swing.JOptionPane.INFORMATION_MESSAGE, null, opciones, opciones[0]);
+        if (confirmacion != 0) return; 
         
         int idLive = listaLives.get(cboLives.getSelectedIndex()).getId();
         VentaDAO dao = new VentaDAO();
@@ -459,55 +441,44 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
             String nombre = modeloCarrito.getValueAt(i, 0).toString();
             int cantidad = Integer.parseInt(modeloCarrito.getValueAt(i, 1).toString());
             BigDecimal precio = new BigDecimal(modeloCarrito.getValueAt(i, 2).toString());
-            
             int idProd = buscarIdProducto(nombre);
             if (idProd != -1 && dao.procesarTransaccion(idProd, cantidad, "VENTA")) {
-                if (dao.registrarVenta(idLive, nombre, cantidad, precio, "VENTA")) { 
-                    ventasExitosas++; 
-                }
+                if (dao.registrarVenta(idLive, nombre, cantidad, precio, "VENTA")) ventasExitosas++; 
             }
         }
 
-       
         int apartadosExitosos = 0;
         for (int[] fila : filasApartado) {
             int i = fila[0];
             String nombre = modeloCarrito.getValueAt(i, 0).toString();
             int cantidad = Integer.parseInt(modeloCarrito.getValueAt(i, 1).toString());
             BigDecimal precio = new BigDecimal(modeloCarrito.getValueAt(i, 2).toString());
-            
             int idProd = buscarIdProducto(nombre);
             if (idProd != -1 && dao.procesarTransaccion(idProd, cantidad, "APARTADO")) {
-                // ¡OJO AQUÍ! Debe decir "APARTADO", no "VENTA"
-                if (dao.registrarVenta(idLive, nombre, cantidad, precio, "APARTADO")) { 
-                    apartadosExitosos++; 
-                }
+                if (dao.registrarVenta(idLive, nombre, cantidad, precio, "APARTADO")) apartadosExitosos++; 
             }
         }
 
         StringBuilder msg = new StringBuilder("✅ Procesamiento completado:\n");
-        if (ventasExitosas > 0) {
-            msg.append("• ").append(ventasExitosas).append(" producto(s) vendidos\n");
-        }
-        if (apartadosExitosos > 0) {
-            msg.append("• ").append(apartadosExitosos).append(" producto(s) apartados por 15 min\n");
-            msg.append("  (Usa el botón 'Confirmar Apartados' para comprarlos antes de que venzan)\n");
-        }
+        if (ventasExitosas > 0) msg.append("• ").append(ventasExitosas).append(" producto(s) vendidos\n");
+        if (apartadosExitosos > 0) msg.append("• ").append(apartadosExitosos).append(" producto(s) apartados por 15 min\n");
         
         javax.swing.JOptionPane.showMessageDialog(this, msg.toString(), "Éxito", javax.swing.JOptionPane.INFORMATION_MESSAGE);
         
         for (int i = modeloCarrito.getRowCount() - 1; i >= 0; i--) {
-            String tipo = modeloCarrito.getValueAt(i, 4).toString();
-            if (tipo.equals("VENTA")) {
-                modeloCarrito.removeRow(i);
-            }
+            if (modeloCarrito.getValueAt(i, 4).toString().equals("VENTA")) modeloCarrito.removeRow(i);
         }
         
+        descuentoCupon = BigDecimal.ZERO;
         calcularTotal();
         cargarCatalogo(txtBuscador.getText().trim()); 
-    }
+    
+    
 
-    private int buscarIdProducto(String nombre) {
+    }//GEN-LAST:event_btnProcesarActionPerformed
+
+        private int buscarIdProducto(String nombre) {
+        DefaultTableModel modeloCatalogo = (DefaultTableModel) tblCatalogo.getModel(); // ✅ AGREGADO
         for(int j = 0; j < modeloCatalogo.getRowCount(); j++){
             Object catNombre = modeloCatalogo.getValueAt(j, 2);
             if(catNombre != null && catNombre.toString().equals(nombre)){ 
@@ -515,130 +486,109 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
             }
         }
         return -1;
-    
-
-    }//GEN-LAST:event_btnProcesarActionPerformed
-
+    }
+        
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
         cargarCatalogo(txtBuscador.getText().trim());
     
     }//GEN-LAST:event_btnBuscarActionPerformed
 
     private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
-    int fila = tblCatalogo.getSelectedRow();
-    if (fila == -1) { 
-        javax.swing.JOptionPane.showMessageDialog(this, "Selecciona un producto del catálogo"); 
-        return; 
-    }
-    try {
-        int cantidad = Integer.parseInt(txtCantidad.getText().trim());
-        
-        Object stockObj = modeloCatalogo.getValueAt(fila, 5);
-        Object nombreObj = modeloCatalogo.getValueAt(fila, 2);
-        Object precioObj = modeloCatalogo.getValueAt(fila, 4);
-        
-        if (stockObj == null || nombreObj == null || precioObj == null) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Datos del producto incompletos");
-            return;
+        int fila = tblCatalogo.getSelectedRow();
+        if (fila == -1) { 
+            javax.swing.JOptionPane.showMessageDialog(this, "Selecciona un producto del catálogo"); return; 
         }
-        
-        int stockDisponible = Integer.parseInt(stockObj.toString());
-        if (cantidad > stockDisponible) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Stock insuficiente. Disponible: " + stockDisponible);
-            return;
+        try {
+            int cantidad = Integer.parseInt(txtCantidad.getText().trim());
+            
+            // ✅ AGREGADO: Declaraciones locales
+            DefaultTableModel modeloCatalogo = (DefaultTableModel) tblCatalogo.getModel();
+            DefaultTableModel modeloCarrito = (DefaultTableModel) tblCarrito.getModel();
+            
+            Object stockObj = modeloCatalogo.getValueAt(fila, 5);
+            Object nombreObj = modeloCatalogo.getValueAt(fila, 2);
+            Object precioObj = modeloCatalogo.getValueAt(fila, 4);
+            
+            if (stockObj == null || nombreObj == null || precioObj == null) return;
+            
+            int stockDisponible = Integer.parseInt(stockObj.toString());
+            if (cantidad > stockDisponible) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Stock insuficiente. Disponible: " + stockDisponible); return;
+            }
+
+            String nombre = nombreObj.toString();
+            BigDecimal precio = new BigDecimal(precioObj.toString());
+            BigDecimal subtotal = precio.multiply(new BigDecimal(cantidad));
+            String tipo = cboTipo.getSelectedItem().toString();  
+
+            modeloCarrito.addRow(new Object[]{nombre, cantidad, precio.toString(), subtotal.toString(), tipo, false});
+            int ultimaFila = modeloCarrito.getRowCount() - 1;
+            tblCarrito.setRowSelectionInterval(ultimaFila, ultimaFila);
+            tblCarrito.scrollRectToVisible(tblCarrito.getCellRect(ultimaFila, 0, true));
+            calcularTotal();
+            txtCantidad.setText("1");
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Cantidad inválida");
         }
-
-        String nombre = nombreObj.toString();
-        BigDecimal precio = new BigDecimal(precioObj.toString());
-        BigDecimal subtotal = precio.multiply(new BigDecimal(cantidad));
-        String tipo = cboTipo.getSelectedItem().toString();  // ✅ Obtiene el tipo seleccionado
-
-        // ✅ Ahora agrega 5 columnas incluyendo el tipo
-        modeloCarrito.addRow(new Object[]{nombre, cantidad, precio.toString(), subtotal.toString(), tipo});
-        
-        int ultimaFila = modeloCarrito.getRowCount() - 1;
-        tblCarrito.setRowSelectionInterval(ultimaFila, ultimaFila);
-        tblCarrito.scrollRectToVisible(tblCarrito.getCellRect(ultimaFila, 0, true));
-        
-        calcularTotal();
-        txtCantidad.setText("1");
-    } catch (NumberFormatException e) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Cantidad inválida");
-    }
+    
 
     }//GEN-LAST:event_btnAgregarActionPerformed
 
     private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
-        int fila = tblCarrito.getSelectedRow();
+         int fila = tblCarrito.getSelectedRow();
         if (fila != -1) {
+            DefaultTableModel modeloCarrito = (DefaultTableModel) tblCarrito.getModel(); // ✅ AGREGADO
             modeloCarrito.removeRow(fila);
             calcularTotal();
         }
     
+    
     }//GEN-LAST:event_btnQuitarActionPerformed
 
     private void cboLivesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboLivesActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cboLivesActionPerformed
+cargarCatalogo(txtBuscador.getText().trim());    }//GEN-LAST:event_cboLivesActionPerformed
 
     private void btnConfirmarApartadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmarApartadosActionPerformed
+     
+        DefaultTableModel modeloCarrito = (DefaultTableModel) tblCarrito.getModel(); // ✅ AGREGADO
+        List<Integer> filasAConfirmar = new ArrayList<>();
         
-         List<Integer> filasAConfirmar = new ArrayList<>();
         for (int i = 0; i < modeloCarrito.getRowCount(); i++) {
             String tipo = modeloCarrito.getValueAt(i, 4).toString(); 
             if (tipo.equals("APARTADO")) {
                 Boolean seleccionado = (Boolean) modeloCarrito.getValueAt(i, 5); 
-                if (seleccionado != null && seleccionado) {
-                    filasAConfirmar.add(i);
-                }
+                if (seleccionado != null && seleccionado) filasAConfirmar.add(i);
             }
         }
         
-         if (filasAConfirmar.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Marca con ✓ los apartados que deseas confirmar");
-            return;
+        if (filasAConfirmar.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Marca con ✓ los apartados que deseas confirmar"); return;
         }
-        
         if (cboLives.getSelectedIndex() == -1) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Selecciona un live");
-            return;
+            javax.swing.JOptionPane.showMessageDialog(this, "Selecciona un live"); return;
         }
         
-        // 2. Generar factura SOLO de los marcados
         StringBuilder factura = new StringBuilder();
         factura.append("═══════════════════════════════\n");
         factura.append("  CONFIRMAR APARTADOS COMO VENTA\n");
         factura.append("═══════════════════════════════\n\n");
         factura.append("Live: ").append(cboLives.getSelectedItem()).append("\n");
-        factura.append("Fecha: ").append(java.time.LocalDateTime.now().format(
-            java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))).append("\n\n");
+        factura.append("Fecha: ").append(java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))).append("\n\n");
         
         BigDecimal total = BigDecimal.ZERO;
-        factura.append(String.format("%-20s %5s %10s %10s\n", "Producto", "Cant", "P.Unit", "Subtotal"));
-        factura.append("───────────────────────────────\n");
-        
         for (int i : filasAConfirmar) {
             String nombre = modeloCarrito.getValueAt(i, 0).toString();
             int cantidad = Integer.parseInt(modeloCarrito.getValueAt(i, 1).toString());
             BigDecimal precio = new BigDecimal(modeloCarrito.getValueAt(i, 2).toString());
             BigDecimal sub = precio.multiply(new BigDecimal(cantidad));
             total = total.add(sub);
-            factura.append(String.format("%-20s %5d %10.2f %10.2f\n", nombre, cantidad, precio, sub));
         }
-        
-        factura.append("═══════════════════════════════\n");
         factura.append(String.format("%-35s %10.2f\n", "TOTAL A PAGAR:", total));
         factura.append("═══════════════════════════════\n");
         
         Object[] opciones = {"Sí, confirmar selección", "No, cancelar"};
-        int confirmacion = javax.swing.JOptionPane.showOptionDialog(
-            this, factura.toString(), "Confirmar Apartados Seleccionados",
-            javax.swing.JOptionPane.DEFAULT_OPTION,
-            javax.swing.JOptionPane.INFORMATION_MESSAGE,
-            null, opciones, opciones[0]
-        );
-        
-        if (confirmacion != 0) { return; }
+        int confirmacion = javax.swing.JOptionPane.showOptionDialog(this, factura.toString(), "Confirmar Apartados Seleccionados", javax.swing.JOptionPane.DEFAULT_OPTION, javax.swing.JOptionPane.INFORMATION_MESSAGE, null, opciones, opciones[0]);
+        if (confirmacion != 0) return;
         
         VentaDAO dao = new VentaDAO();
         int idLive = listaLives.get(cboLives.getSelectedIndex()).getId();
@@ -649,8 +599,8 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
             String nombre = modeloCarrito.getValueAt(i, 0).toString();
             int cantidad = Integer.parseInt(modeloCarrito.getValueAt(i, 1).toString());
             BigDecimal precio = new BigDecimal(modeloCarrito.getValueAt(i, 2).toString());
-            
             int idProd = buscarIdProducto(nombre);
+            
             if (idProd != -1) {
                 dao.liberarApartado(idProd, cantidad);
                 if (dao.procesarTransaccion(idProd, cantidad, "VENTA")) {
@@ -663,33 +613,76 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
         }
         
         if (confirmados > 0) {
-            javax.swing.JOptionPane.showMessageDialog(this, 
-                "✅ " + confirmados + " apartado(s) confirmados como venta", 
-                "Éxito", 
-                javax.swing.JOptionPane.INFORMATION_MESSAGE);
-            
+            javax.swing.JOptionPane.showMessageDialog(this, "✅ " + confirmados + " apartado(s) confirmados como venta", "Éxito", javax.swing.JOptionPane.INFORMATION_MESSAGE);
             calcularTotal();
             cargarCatalogo(txtBuscador.getText().trim());
         }
     
+                                         
+
+   
+    
     }//GEN-LAST:event_btnConfirmarApartadosActionPerformed
 
+
+
     private void btnSeleccionarTodosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSeleccionarTodosActionPerformed
+        DefaultTableModel modeloCarrito = (DefaultTableModel) tblCarrito.getModel(); // ✅ AGREGADO
         for (int i = 0; i < modeloCarrito.getRowCount(); i++) {
-            String tipo = modeloCarrito.getValueAt(i, 4).toString(); 
-            if (tipo.equals("APARTADO")) {
+            if (modeloCarrito.getValueAt(i, 4).toString().equals("APARTADO")) {
                 modeloCarrito.setValueAt(true, i, 5); 
             }
         }
     }
 
     private void btnDeseleccionarTodosActionPerformed(java.awt.event.ActionEvent evt) {
+        DefaultTableModel modeloCarrito = (DefaultTableModel) tblCarrito.getModel(); // ✅ AGREGADO
         for (int i = 0; i < modeloCarrito.getRowCount(); i++) {
             modeloCarrito.setValueAt(false, i, 5); 
         }
-    
     }//GEN-LAST:event_btnSeleccionarTodosActionPerformed
 
+    private void btnAplicarCuponActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAplicarCuponActionPerformed
+        String codigo = txtCodigoCupon.getText().trim().toUpperCase();
+        if (codigo.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Ingresa un código de cupón");
+            return;
+        }
+        
+        BigDecimal subtotalActual = BigDecimal.ZERO;
+        DefaultTableModel modelo = (DefaultTableModel) tblCarrito.getModel();
+        for (int i = 0; i < modelo.getRowCount(); i++) {
+            if ("VENTA".equals(modelo.getValueAt(i, 4).toString())) {
+                subtotalActual = subtotalActual.add(new BigDecimal(modelo.getValueAt(i, 3).toString()));
+            }
+        }
+        
+        if (subtotalActual.compareTo(BigDecimal.ZERO) == 0) {
+            javax.swing.JOptionPane.showMessageDialog(this, "El carrito está vacío o no tiene productos en VENTA");
+            return;
+        }
+        
+        try {
+            double descuento = new proyecto.dao.VentaDAO().validarYAplicarCupon(codigo, subtotalActual.doubleValue());
+            descuentoCupon = new BigDecimal(descuento);
+            
+            javax.swing.JOptionPane.showMessageDialog(this, "✅ Cupón aplicado. Descuento: Bs. " + descuento, "Éxito", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            
+            // Limpiar el campo y recalcular
+            txtCodigoCupon.setText("");
+            calcularTotal();
+            
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "❌ " + e.getMessage(), "Cupón Inválido", javax.swing.JOptionPane.ERROR_MESSAGE);
+            // Si falla, reseteamos el descuento a 0
+            descuentoCupon = BigDecimal.ZERO;
+            calcularTotal();
+        }
+    
+    }//GEN-LAST:event_btnAplicarCuponActionPerformed
+   
+    
+    
     
 
     
@@ -720,6 +713,7 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
             java.util.logging.Logger.getLogger(VentaEnVivoForm.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
+        //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
@@ -731,6 +725,7 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAgregar;
+    private javax.swing.JButton btnAplicarCupon;
     private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnConfirmarApartados;
     private javax.swing.JButton btnProcesar;
@@ -749,11 +744,13 @@ tblCarrito.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SEL
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JTextField lblDescuento;
     private javax.swing.JTextField lblTotal;
     private javax.swing.JTable tblCarrito;
     private javax.swing.JTable tblCatalogo;
     private javax.swing.JTextField txtBuscador;
     private javax.swing.JTextField txtCantidad;
+    private javax.swing.JTextField txtCodigoCupon;
     private javax.swing.JTextField txtPromocion;
     // End of variables declaration//GEN-END:variables
 }
