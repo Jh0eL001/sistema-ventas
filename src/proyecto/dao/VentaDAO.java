@@ -32,13 +32,14 @@ public class VentaDAO {
         return lista;
     }
 
-    public Object[][] buscarProductos(String filtro) {
+    public Object[][] buscarProductos(String filtro, int liveId) {
         String sql = "SELECT p.id, p.codigo, p.nombre, p.material, p.precio, " +
                      "(COALESCE((SELECT SUM(CASE WHEN m.tipo_movimiento = 'entrada' THEN m.cantidad ELSE -m.cantidad END) " +
                      "FROM movimientos_inventario m WHERE m.producto_id = p.id), 0) - p.stock_apartado) AS stock_disponible " +
                      "FROM productos p " +
                      "WHERE (p.nombre LIKE ? OR p.codigo LIKE ?) " +
-                     "HAVING stock_disponible > 0";
+                     "HAVING stock_disponible > 0 " +
+                     "ORDER BY p.nombre";
         List<Object[]> lista = new ArrayList<>();
         try (Connection con = ConexionBD.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -138,6 +139,47 @@ public class VentaDAO {
             return psKar.executeUpdate() > 0;
         } catch (SQLException e) {
             return false;
+        }
+    }
+
+    public double validarYAplicarCupon(String codigo, double subtotalCarrito) throws Exception {
+        String sql = "SELECT tipo_descuento, valor_descuento, usos_maximos, monto_minimo, estado FROM cupones WHERE codigo = ?";
+        try (Connection con = ConexionBD.conectar();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                String estado = rs.getString("estado");
+                if (!estado.equals("ACTIVO")) {
+                    throw new Exception("Este cupón no está activo.");
+                }
+                double montoMinimo = rs.getDouble("monto_minimo");
+                if (subtotalCarrito < montoMinimo) {
+                    throw new Exception("El carrito debe ser de al menos " + montoMinimo + " Bs. para usar este cupón.");
+                }
+                int usosMaximos = rs.getInt("usos_maximos");
+                if (usosMaximos <= 0) {
+                    throw new Exception("Este cupón ha agotado sus usos.");
+                }
+                double descuento = 0;
+                String tipo = rs.getString("tipo_descuento");
+                if (tipo.equals("PORCENTAJE") || tipo.equals("PORCENTUAL")) {
+                    descuento = subtotalCarrito * (rs.getDouble("valor_descuento") / 100.0);
+                } else if (tipo.equals("MONTO_FIJO") || tipo.equals("FIJO")) {
+                    descuento = rs.getDouble("valor_descuento");
+                    if (descuento > subtotalCarrito) {
+                        descuento = subtotalCarrito;
+                    }
+                }
+                String updateSql = "UPDATE cupones SET usos_maximos = usos_maximos - 1 WHERE codigo = ?";
+                try (PreparedStatement psUpdate = con.prepareStatement(updateSql)) {
+                    psUpdate.setString(1, codigo);
+                    psUpdate.executeUpdate();
+                }
+                return descuento;
+            } else {
+                throw new Exception("Código de cupón no encontrado.");
+            }
         }
     }
 }
