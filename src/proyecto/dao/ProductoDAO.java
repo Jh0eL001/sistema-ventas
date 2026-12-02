@@ -33,12 +33,13 @@ public class ProductoDAO {
         }
     }
 
-    public List<Producto> listarCatalogoConStock() {
+public List<Producto> listarCatalogoConStock() {
         List<Producto> lista = new ArrayList<>();
-        String sql = "SELECT p.*, "
+        String sql = "SELECT p.*, COALESCE(c.nombre, 'General') AS categoria_nombre, "
             + "COALESCE(SUM(CASE WHEN m.tipo_movimiento = 'entrada' THEN m.cantidad ELSE 0 END), 0) - "
             + "COALESCE(SUM(CASE WHEN m.tipo_movimiento IN ('salida', 'merma') THEN m.cantidad ELSE 0 END), 0) AS stock_real "
             + "FROM productos p "
+            + "LEFT JOIN categorias c ON p.categoria_id = c.id "
             + "LEFT JOIN movimientos_inventario m ON p.id = m.producto_id "
             + "GROUP BY p.id";
         try {
@@ -49,6 +50,8 @@ public class ProductoDAO {
                 Producto prod = new Producto();
                 prod.setId(rs.getInt("id"));
                 prod.setCajaId(rs.getInt("caja_id"));
+                prod.setCategoriaId(rs.getInt("categoria_id"));
+                prod.setCategoriaNombre(rs.getString("categoria_nombre"));
                 prod.setCodigo(rs.getString("codigo"));
                 prod.setNombre(rs.getString("nombre"));
                 prod.setMaterial(rs.getString("material"));

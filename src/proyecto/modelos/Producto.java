@@ -17,6 +17,7 @@ public class Producto {
     private String foto;
     private String estado;
     private int stockCalculado;
+    private String categoriaNombre;
 
     public Producto() {
     }
@@ -156,5 +157,13 @@ public class Producto {
 
     public void setStock(int stock) {
         this.stockCalculado = stock;
+    }
+
+    public String getCategoriaNombre() {
+        return categoriaNombre;
+    }
+
+    public void setCategoriaNombre(String categoriaNombre) {
+        this.categoriaNombre = categoriaNombre;
     }
 }

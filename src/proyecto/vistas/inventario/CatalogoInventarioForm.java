@@ -28,13 +28,13 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
 
     public CatalogoInventarioForm() {
         initComponents();
-        setLocationRelativeTo(null); // Centra la ventana
-        cargarTabla(); // Llama al método para llenar la tabla al inicio
+        setLocationRelativeTo(null); 
+        cargarTabla(); 
     }
 
     private void cargarTabla() {
         DefaultTableModel modelo = (DefaultTableModel) tblCatalogo.getModel();
-        modelo.setRowCount(0); // Limpia la tabla antes de cargar
+        modelo.setRowCount(0); 
 
         List<Producto> lista = productoDAO.listarCatalogoConStock();
         for (Producto prod : lista) {
@@ -42,10 +42,10 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
                 prod.getId(),
                 prod.getCodigo(),
                 prod.getNombre(),
-                "General", // Mostrar ID de categoría por ahora
+                prod.getCategoriaNombre(), 
                 prod.getCalidad(),
                 prod.getPrecio(),
-                prod.getStockCalculado() // ¡Aquí se muestra el stock real calculado!
+                prod.getStockCalculado() 
             });
         }
     }
@@ -154,18 +154,18 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(65, 65, 65)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(2, 2, 2)
                                 .addComponent(jLabel1))
                             .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(2, 2, 2)
                                 .addComponent(jLabel2))
-                            .addComponent(txtMotivo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(cboTipoMovimiento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(txtMotivo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(cboTipoMovimiento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(1, 1, 1))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(8, 8, 8)
@@ -205,7 +205,7 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
         String cantidadTexto = txtCantidad.getText().trim();
         String motivo = txtMotivo.getText().trim();
 
-        // Validaciones básicas
+        
         if (cantidadTexto.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Debe ingresar una cantidad.", "Error", JOptionPane.ERROR_MESSAGE);
             return;
@@ -223,18 +223,18 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
             return;
         }
 
-        // REGLA DE NEGOCIO: Exigir motivo para mermas y salidas
+        
         if ((tipoMovimiento.equals("Merma") || tipoMovimiento.equals("Salida")) && motivo.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Debe ingresar un motivo obligatorio para mermas o salidas.", "Regla de Negocio", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        // Si es entrada y no hay motivo, ponemos uno por defecto
+        
         if (tipoMovimiento.equals("Entrada") && motivo.isEmpty()) {
             motivo = "Ingreso de stock inicial";
         }
 
-        // Creamos el movimiento (recordando usar 1 como usuario temporal)
+       
         Movimiento mov = new Movimiento(productoId, tipoMovimiento, cantidad, motivo, 1);
 
         if (movimientoDAO.registrarMovimiento(mov)) {
@@ -242,7 +242,7 @@ public class CatalogoInventarioForm extends javax.swing.JFrame {
             txtCantidad.setText("");
             txtMotivo.setText("");
             cboTipoMovimiento.setSelectedIndex(0);
-            cargarTabla(); // Recargamos la tabla para ver el nuevo stock
+            cargarTabla(); 
         } else {
             JOptionPane.showMessageDialog(this, "Error al registrar el movimiento en la base de datos.", "Error", JOptionPane.ERROR_MESSAGE);
         }

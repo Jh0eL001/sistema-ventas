@@ -76,6 +76,7 @@ public class HistorialMovimientosForm extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tblHistorial);
 
+        btnCerrar.setBackground(new java.awt.Color(255, 204, 204));
         btnCerrar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnCerrar.setText("Cerrar Historial");
         btnCerrar.addActionListener(this::btnCerrarActionPerformed);
@@ -91,8 +92,8 @@ public class HistorialMovimientosForm extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(lblProductoSeleccionado, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGap(32, 32, 32)
-                                .addComponent(btnCerrar, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(162, 162, 162)
+                                .addComponent(btnCerrar))
                             .addComponent(jScrollPane1)))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(205, 205, 205)

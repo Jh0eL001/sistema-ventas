@@ -1,8 +1,5 @@
 package proyecto.conexion;
 
-/**
- * @author Jhoel Zeballos Z.
- */
 import java.sql.Connection;
 import java.sql.DriverManager;
 

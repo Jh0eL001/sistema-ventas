@@ -12,6 +12,9 @@ import proyecto.modelos.Caja;
 import proyecto.modelos.Producto;
 import proyecto.dao.CategoriaDAO;
 import proyecto.modelos.Categoria;
+import java.io.File;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  *
@@ -24,6 +27,7 @@ public class CatalogacionProductosForm extends javax.swing.JFrame {
     private CajaDAO cajaDAO = new CajaDAO();
     private ProductoDAO productoDAO = new ProductoDAO();
     private CategoriaDAO categoriaDAO = new CategoriaDAO();
+    private String rutaFotoSeleccionada = "sin_foto.png";
 
     /**
      * Creates new form CatalogacionProductosForm
@@ -81,6 +85,8 @@ public class CatalogacionProductosForm extends javax.swing.JFrame {
         btnTerminarCaja = new javax.swing.JButton();
         jLabel10 = new javax.swing.JLabel();
         cboCategoria = new javax.swing.JComboBox<>();
+        btnSeleccionarFoto = new javax.swing.JButton();
+        lblRutaFoto = new javax.swing.JTextField();
 
         jLabel1.setText("jLabel1");
 
@@ -120,10 +126,13 @@ public class CatalogacionProductosForm extends javax.swing.JFrame {
 
         txtPrecio.addActionListener(this::txtPrecioActionPerformed);
 
+        btnGuardar.setBackground(new java.awt.Color(204, 255, 204));
         btnGuardar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnGuardar.setText("Guardar Prenda");
         btnGuardar.addActionListener(this::btnGuardarActionPerformed);
 
+        btnTerminarCaja.setBackground(new java.awt.Color(255, 153, 153));
+        btnTerminarCaja.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnTerminarCaja.setText("Terminar Clasificacion");
         btnTerminarCaja.addActionListener(this::btnTerminarCajaActionPerformed);
 
@@ -131,22 +140,22 @@ public class CatalogacionProductosForm extends javax.swing.JFrame {
 
         cboCategoria.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
+        btnSeleccionarFoto.setBackground(new java.awt.Color(255, 255, 204));
+        btnSeleccionarFoto.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnSeleccionarFoto.setText("Seleccionar Foto");
+        btnSeleccionarFoto.addActionListener(this::btnSeleccionarFotoActionPerformed);
+
+        lblRutaFoto.setText("sin_foto.png");
+        lblRutaFoto.addActionListener(this::lblRutaFotoActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                        .addGap(90, 90, 90)
-                        .addComponent(btnGuardar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(66, 66, 66))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                        .addGap(62, 62, 62)
-                        .addComponent(btnTerminarCaja, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(40, 40, 40))
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -156,14 +165,14 @@ public class CatalogacionProductosForm extends javax.swing.JFrame {
                                     .addComponent(jLabel6, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 142, Short.MAX_VALUE)
                                     .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                 .addGap(36, 36, 36))
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGap(34, 34, 34)))
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(cboCajaOrigen, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cboCajaOrigen, 0, 103, Short.MAX_VALUE)
                             .addComponent(txtCodigo)
                             .addComponent(txtNombre)
                             .addComponent(txtMaterial)
@@ -171,8 +180,21 @@ public class CatalogacionProductosForm extends javax.swing.JFrame {
                             .addComponent(txtCalidad)
                             .addComponent(txtCosto)
                             .addComponent(txtPrecio, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(cboCategoria, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                            .addComponent(cboCategoria, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnSeleccionarFoto)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblRutaFoto, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(75, 75, 75))
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(90, 90, 90)
+                        .addComponent(btnGuardar))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(64, 64, 64)
+                        .addComponent(btnTerminarCaja, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -213,12 +235,20 @@ public class CatalogacionProductosForm extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel9)
                     .addComponent(txtPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(23, 23, 23)
-                .addComponent(btnGuardar)
+                .addGap(11, 11, 11)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(1, 1, 1)
+                        .addComponent(lblRutaFoto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnSeleccionarFoto))
                 .addGap(18, 18, 18)
-                .addComponent(btnTerminarCaja)
-                .addGap(26, 26, 26))
+                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnTerminarCaja, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18))
         );
+
+        layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {btnGuardar, btnTerminarCaja});
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -260,7 +290,7 @@ public class CatalogacionProductosForm extends javax.swing.JFrame {
 
         String seleccion = cboCajaOrigen.getSelectedItem().toString();
         int cajaId = Integer.parseInt(seleccion.split(" - ")[0]);
-   
+
         if (cboCategoria.getSelectedItem() == null) {
             JOptionPane.showMessageDialog(this, "Seleccione una categoría.");
             return;
@@ -285,7 +315,7 @@ public class CatalogacionProductosForm extends javax.swing.JFrame {
             double costo = Double.parseDouble(costoTxt);
             double precio = Double.parseDouble(precioTxt);
 
-            Producto producto = new Producto(cajaId, categoriaId, codigo, nombre, material, peso, calidad, costo, precio, "sin_foto", "disponible");
+            Producto producto = new Producto(cajaId, categoriaId, codigo, nombre, material, peso, calidad, costo, precio, rutaFotoSeleccionada, "disponible");
 
             if (productoDAO.registrarProducto(producto)) {
                 JOptionPane.showMessageDialog(this, "Prenda guardada en MariaDB.");
@@ -296,6 +326,7 @@ public class CatalogacionProductosForm extends javax.swing.JFrame {
                 txtCalidad.setText("");
                 txtCosto.setText("");
                 txtPrecio.setText("");
+                rutaFotoSeleccionada = "sin_foto.png"; lblRutaFoto.setText("sin_foto.png");
             } else {
                 JOptionPane.showMessageDialog(this, "Error al guardar el producto.");
             }
@@ -321,33 +352,51 @@ public class CatalogacionProductosForm extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnTerminarCajaActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void lblRutaFotoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lblRutaFotoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_lblRutaFotoActionPerformed
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new CatalogacionProductosForm().setVisible(true));
-    }
+    private void btnSeleccionarFotoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSeleccionarFotoActionPerformed
+        // TODO add your handling code here:
+        JFileChooser selector = new JFileChooser();
+        FileNameExtensionFilter filtro = new FileNameExtensionFilter("Imágenes (JPG, PNG)", "jpg", "jpeg", "png");
+        selector.setFileFilter(filtro);
+        int resultado = selector.showOpenDialog(this);
+        if (resultado == JFileChooser.APPROVE_OPTION) {
+            File archivo = selector.getSelectedFile();
+            rutaFotoSeleccionada = archivo.getName();
+            lblRutaFoto.setText(rutaFotoSeleccionada);
+        }
+    }//GEN-LAST:event_btnSeleccionarFotoActionPerformed
+
+        /**
+         * @param args the command line arguments
+         */
+        public static void main(String args[]) {
+            /* Set the Nimbus look and feel */
+            //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+            /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+             */
+            try {
+                for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                    if ("Nimbus".equals(info.getName())) {
+                        javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                        break;
+                    }
+                }
+            } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+                logger.log(java.util.logging.Level.SEVERE, null, ex);
+            }
+            //</editor-fold>
+
+            /* Create and display the form */
+            java.awt.EventQueue.invokeLater(() -> new CatalogacionProductosForm().setVisible(true));
+        }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnGuardar;
+    private javax.swing.JButton btnSeleccionarFoto;
     private javax.swing.JButton btnTerminarCaja;
     private javax.swing.JComboBox<String> cboCajaOrigen;
     private javax.swing.JComboBox<String> cboCategoria;
@@ -361,6 +410,7 @@ public class CatalogacionProductosForm extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JTextField lblRutaFoto;
     private javax.swing.JTextField txtCalidad;
     private javax.swing.JTextField txtCodigo;
     private javax.swing.JTextField txtCosto;
