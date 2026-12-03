@@ -48,6 +48,8 @@ public class MenuPrincipalForm extends javax.swing.JFrame {
         btnReportes.setEnabled(false);
         btnGestionarUsuarios.setEnabled(false);
         btnTiendaVirtual.setEnabled(false);
+        btnDocumentacion.setEnabled(false);
+        btnReporteProductoCliente.setEnabled(false);
 
         switch (rol) {
             case "ADMINISTRADOR":
@@ -64,6 +66,8 @@ public class MenuPrincipalForm extends javax.swing.JFrame {
                 btnReportes.setEnabled(true);
                 btnGestionarUsuarios.setEnabled(true);
                 btnTiendaVirtual.setEnabled(true);
+                btnDocumentacion.setEnabled(true);
+                btnReporteProductoCliente.setEnabled(true);
                 break;
             case "ALMACEN":
                 btnRecepcionCajas.setEnabled(true);
@@ -84,6 +88,8 @@ public class MenuPrincipalForm extends javax.swing.JFrame {
                 btnPromociones.setEnabled(true);
                 btnCupones.setEnabled(true);
                 btnReportes.setEnabled(true);
+                btnDocumentacion.setEnabled(true);
+                btnReporteProductoCliente.setEnabled(true);
                 break;
         }
     }
@@ -126,7 +132,7 @@ public class MenuPrincipalForm extends javax.swing.JFrame {
         btnCupones = new javax.swing.JButton();
         btnReportes = new javax.swing.JButton();
         btnDocumentacion = new javax.swing.JButton();
-        btnReporteProductoClienteActionPerformed = new javax.swing.JButton();
+        btnReporteProductoCliente = new javax.swing.JButton();
         btnCerrarSesion1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -287,8 +293,8 @@ public class MenuPrincipalForm extends javax.swing.JFrame {
         btnDocumentacion.setText("Documentacion");
         btnDocumentacion.addActionListener(this::btnDocumentacionActionPerformed);
 
-        btnReporteProductoClienteActionPerformed.setText("Reporte: Producto/Cliente");
-        btnReporteProductoClienteActionPerformed.addActionListener(this::btnReporteProductoClienteActionPerformedActionPerformed);
+        btnReporteProductoCliente.setText("Reporte: Producto/Cliente");
+        btnReporteProductoCliente.addActionListener(this::btnReporteProductoClienteActionPerformed);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -302,7 +308,7 @@ public class MenuPrincipalForm extends javax.swing.JFrame {
                     .addComponent(btnCupones, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnReportes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnDocumentacion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnReporteProductoClienteActionPerformed, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(btnReporteProductoCliente, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         jPanel4Layout.setVerticalGroup(
@@ -318,7 +324,7 @@ public class MenuPrincipalForm extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnDocumentacion)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnReporteProductoClienteActionPerformed, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnReporteProductoCliente, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -366,7 +372,7 @@ public class MenuPrincipalForm extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnGestionarUsuarios, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnCerrarSesion1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(14, Short.MAX_VALUE))
         );
 
         pack();
@@ -438,10 +444,10 @@ public class MenuPrincipalForm extends javax.swing.JFrame {
         abrirVentanaSecundaria(new proyecto.vistas.promociones.documentosReportes());
     }//GEN-LAST:event_btnDocumentacionActionPerformed
 
-    private void btnReporteProductoClienteActionPerformedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReporteProductoClienteActionPerformedActionPerformed
+    private void btnReporteProductoClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReporteProductoClienteActionPerformed
         // TODO add your handling code here:
         abrirVentanaSecundaria(new proyecto.vistas.promociones.reportesProductosClientes());
-    }//GEN-LAST:event_btnReporteProductoClienteActionPerformedActionPerformed
+    }//GEN-LAST:event_btnReporteProductoClienteActionPerformed
 
     /**
      * @param args the command line arguments
@@ -481,7 +487,7 @@ public class MenuPrincipalForm extends javax.swing.JFrame {
     private javax.swing.JButton btnProgramarLive;
     private javax.swing.JButton btnPromociones;
     private javax.swing.JButton btnRecepcionCajas;
-    private javax.swing.JButton btnReporteProductoClienteActionPerformed;
+    private javax.swing.JButton btnReporteProductoCliente;
     private javax.swing.JButton btnReportes;
     private javax.swing.JButton btnTiendaVirtual;
     private javax.swing.JButton btnVentaLive;

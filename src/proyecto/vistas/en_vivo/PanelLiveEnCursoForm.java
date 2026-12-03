@@ -32,7 +32,7 @@ public class PanelLiveEnCursoForm extends javax.swing.JFrame {
         tblLives = new javax.swing.JTable();
         btnVerHistorialActionPerformed = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("Panel de control - Live en Curso");
 

@@ -2,7 +2,7 @@
 ARCHIVO DE CONTROL DE AUTORÍA DEL PROYECTO
 GRUPO: 1
 INTEGRANTES:
-- Zeballos Zelada Jhoel (Encargado de entrega) - Módulo I: Inventario y Logística, Seguridad/Roles, Contingencia/Integración Módulo III
+- Zeballos Zelada Jhoel (Encargado de entrega) - Módulo I: Inventario y Logística, Seguridad/Roles, participación en Módulo III
 - Garcia Cruz Carla - Módulo II: Transmisiones y Ventas en Vivo, y participación en Módulo III
 - Aguirre Gutiérrez Kristel de los Ángeles - Módulo IV: Promociones, Cupones y Reportes, y participación en Módulo III
 *************************************************************************
@@ -14,13 +14,13 @@ AUTOR PRINCIPAL: Zeballos Zelada Jhoel
 ARCHIVOS JAVA:
 - src/proyecto/modelos/Caja.java: Entidad de cajas/remisiones, discrepancias (dañados, faltantes, sobrantes) y control de estados.
 
-- src/proyecto/modelos/Categoria.java: Entidad de categorías de ropa y umbrales de alerta de stock mínimo.
+- src/proyecto/modelos/Categoria.java: Entidad de categorías de ropa y  alerta de stock mínimo.
 
 - src/proyecto/modelos/Producto.java: Entidad de prendas catalogadas.
 
-- src/proyecto/modelos/Movimiento.java: Entidad del Kardex / movimientos de inventario (entradas, salidas, mermas y trazabilidad).
+- src/proyecto/modelos/Movimiento.java: Entidad del Kardex / movimientos de inventario: entradas, salidas, mermas y trazabilidad.
 
-- src/proyecto/dao/CajaDAO.java: Persistencia de cajas, registro de discrepancias y transición de estados (recibida, en_clasificacion, clasificada).
+- src/proyecto/dao/CajaDAO.java: Persistencia de cajas, registro de discrepancias y transición de estados: recibida, en_clasificacion, clasificada.
 
 - src/proyecto/dao/CategoriaDAO.java: Consulta y gestión de categorías y umbrales mínimos.
 
@@ -60,6 +60,8 @@ ARCHIVOS JAVA:
 - src/proyecto/vistas/en_vivo/HistorialLivesForm.java: Interfaz de consulta histórica de transmisiones en vivo.
 
 - src/proyecto/vistas/en_vivo/ClienteForm.java: Interfaz de gestión y clasificación de clientes (trabajada por Garcia Cruz Carla; ajustes de cierre e integración revisados en conjunto).
+
+- src/proyecto/dao/VentaDAO.java: Registro de ventas y validación de cupones integrada con control de stock.
 
 BASE DE DATOS (MÓDULO 2):
 - Tablas principales: lives, ventas_live, clientes.
@@ -135,7 +137,7 @@ BASE DE DATOS (SEGURIDAD):
 -------------------------------------------------------------------------
 ARCHIVOS COMUNES Y TRABAJO GRUPAL (INTEGRACIÓN Y MÓDULO 3)
 -------------------------------------------------------------------------
-- src/proyecto/conexion/ConexionBD.java: Conexión centralizada a MariaDB (usada por todo el sistema).
+- src/proyecto/conexion/ConexionBD.java: Conexión centralizada a MariaDB - Configurado por Zeballos Zelada Jhoel.
 - sql/01_esquema.sql y sql/02_datos.sql: Estructura de base de datos y datos cargados según las diapositivas unificados y revisados para la integración.
 - Módulo 3 (Tienda Virtual, Clientes y Pedidos): Realizado de forma conjunta entre Zeballos Zelada Jhoel, Garcia Cruz Carla y Aguirre Gutiérrez Kristel de los Ángeles tras la salida del compañero asignado originalmente a ese módulo, unificando modelos, DAOs y TiendaVirtualForm.
 - Librerías en lib/: mariadb-java-client-3.3.3.jar (conectividad MariaDB), openpdf-1.3.39.jar y librerías incorporadas de las vistas/gráficos (Absolute Layout y jfreechart-1.5.6.jar).

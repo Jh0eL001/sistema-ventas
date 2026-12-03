@@ -104,7 +104,7 @@ public class VentaDAO {
     public int liberarApartadosVencidos() {
         String sqlLiberar = "UPDATE productos p " +
                             "INNER JOIN (SELECT producto_nombre, SUM(cantidad) as cant " +
-                            "FROM ventas_live WHERE tipo = 'APARTADO' AND fecha_hora <= DATE_SUB(NOW(), INTERVAL 10 SECOND) " +
+                            "FROM ventas_live WHERE tipo = 'APARTADO' AND fecha_hora <= DATE_SUB(NOW(), INTERVAL 15 SECOND) " +
                             "GROUP BY producto_nombre) AS v " +
                             "ON p.nombre = v.producto_nombre " +
                             "SET p.stock_apartado = GREATEST(0, p.stock_apartado - v.cant)";

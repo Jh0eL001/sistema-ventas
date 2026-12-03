@@ -35,7 +35,7 @@ public class ProgramacionLiveForm extends javax.swing.JFrame {
         txtHoraFin = new javax.swing.JTextField();
         btnVerTablaLiveEnCurso = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("Programación de Transmisión en Vivo");
 

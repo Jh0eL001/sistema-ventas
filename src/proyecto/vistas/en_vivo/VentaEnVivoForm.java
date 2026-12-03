@@ -25,7 +25,7 @@ public class VentaEnVivoForm extends javax.swing.JFrame {
      new VentaDAO().liberarApartadosVencidos(); 
     cargarCatalogo("");
 
-   javax.swing.Timer timer = new javax.swing.Timer(10000, new java.awt.event.ActionListener() {
+   javax.swing.Timer timer = new javax.swing.Timer(900000, new java.awt.event.ActionListener() {
          public void actionPerformed(java.awt.event.ActionEvent e) {
                 int liberados = new VentaDAO().liberarApartadosVencidos();
                 if (liberados > 0) {
@@ -371,7 +371,7 @@ public class VentaEnVivoForm extends javax.swing.JFrame {
     }   
     
     private void btnProcesarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProcesarActionPerformed
-        DefaultTableModel modeloCarrito = (DefaultTableModel) tblCarrito.getModel(); // ✅ AGREGADO
+        DefaultTableModel modeloCarrito = (DefaultTableModel) tblCarrito.getModel(); 
         
         if (modeloCarrito.getRowCount() == 0) { 
             javax.swing.JOptionPane.showMessageDialog(this, "El carrito está vacío"); return; 
