@@ -1,0 +1,141 @@
+*************************************************************************
+ARCHIVO DE CONTROL DE AUTORÍA DEL PROYECTO
+GRUPO: 1
+INTEGRANTES:
+- Zeballos Zelada Jhoel (Encargado de entrega) - Módulo I: Inventario y Logística, Seguridad/Roles, Contingencia/Integración Módulo III
+- Garcia Cruz Carla - Módulo II: Transmisiones y Ventas en Vivo, y participación en Módulo III
+- Aguirre Gutiérrez Kristel de los Ángeles - Módulo IV: Promociones, Cupones y Reportes, y participación en Módulo III
+*************************************************************************
+
+-------------------------------------------------------------------------
+MÓDULO 1: INVENTARIO Y LOGÍSTICA
+AUTOR PRINCIPAL: Zeballos Zelada Jhoel
+-------------------------------------------------------------------------
+ARCHIVOS JAVA:
+- src/proyecto/modelos/Caja.java: Entidad de cajas/remisiones, discrepancias (dañados, faltantes, sobrantes) y control de estados.
+
+- src/proyecto/modelos/Categoria.java: Entidad de categorías de ropa y umbrales de alerta de stock mínimo.
+
+- src/proyecto/modelos/Producto.java: Entidad de prendas catalogadas.
+
+- src/proyecto/modelos/Movimiento.java: Entidad del Kardex / movimientos de inventario (entradas, salidas, mermas y trazabilidad).
+
+- src/proyecto/dao/CajaDAO.java: Persistencia de cajas, registro de discrepancias y transición de estados (recibida, en_clasificacion, clasificada).
+
+- src/proyecto/dao/CategoriaDAO.java: Consulta y gestión de categorías y umbrales mínimos.
+
+- src/proyecto/dao/ProductoDAO.java: Registro, listado de catálogo, disponibilidad y actualización de stock de productos.
+
+- src/proyecto/dao/MovimientoDAO.java: Registro de entradas, salidas y mermas en el Kardex y consulta de movimientos.
+
+- src/proyecto/vistas/inventario/RecepcionCajasForm.java: Interfaz de recepción de cajas, registro de discrepancias y control de estados.
+
+- src/proyecto/vistas/inventario/CatalogacionProductosForm.java: Interfaz para catalogar prendas de cajas abiertas, seleccionar foto (JFileChooser) y cerrar cajas.
+
+- src/proyecto/vistas/inventario/CatalogoInventarioForm.java: Interfaz de catálogo general, registro de movimientos/mermas y acceso al historial.
+
+- src/proyecto/vistas/inventario/HistorialMovimientosForm.java: Interfaz de consulta del historial de movimientos (Kardex) por producto.
+
+- src/proyecto/vistas/inventario/AlertasStockForm.java: Interfaz de alertas de stock mínimo por categoría.
+
+BASE DE DATOS (MÓDULO 1):
+- Tablas principales: cajas, categorias, productos, movimientos_inventario.
+- Datos cargados: Proveedores, cajas, productos catalogados distribuidos en los últimos 2 meses, movimientos de Kardex y mermas.
+
+-------------------------------------------------------------------------
+MÓDULO 2: TRANSMISIONES Y VENTAS EN VIVO
+AUTOR PRINCIPAL: Garcia Cruz Carla
+-------------------------------------------------------------------------
+ARCHIVOS JAVA:
+- src/proyecto/modelos/Live.java: Entidad de transmisiones en vivo (título, anfitrión, fecha, horarios y estado).
+
+- src/proyecto/dao/LiveDAO.java: Persistencia y consulta de lives programados, en curso y finalizados.
+
+- src/proyecto/vistas/en_vivo/ProgramacionLiveForm.java: Interfaz para programar transmisiones en vivo.
+
+- src/proyecto/vistas/en_vivo/PanelLiveEnCursoForm.java: Panel de control y seguimiento de transmisiones en vivo activas.
+
+- src/proyecto/vistas/en_vivo/VentaEnVivoForm.java: Interfaz de registro de ventas/apartados en vivo e integración con cupones y stock.
+
+- src/proyecto/vistas/en_vivo/HistorialLivesForm.java: Interfaz de consulta histórica de transmisiones en vivo.
+
+- src/proyecto/vistas/en_vivo/ClienteForm.java: Interfaz de gestión y clasificación de clientes (trabajada por Garcia Cruz Carla; ajustes de cierre e integración revisados en conjunto).
+
+BASE DE DATOS (MÓDULO 2):
+- Tablas principales: lives, ventas_live, clientes.
+- Datos cargados: Lives en distintos estados de los últimos 2 meses, ventas en vivo y clientes asociados.
+
+-------------------------------------------------------------------------
+MÓDULO 3: TIENDA VIRTUAL, CLIENTES Y PEDIDOS
+AUTORES: Zeballos Zelada Jhoel, Garcia Cruz Carla y Aguirre Gutiérrez Kristel de los Ángeles (trabajo conjunto tras salida del integrante inicial del módulo)
+-------------------------------------------------------------------------
+ARCHIVOS JAVA:
+
+- src/proyecto/modelos/Cliente.java: Entidad de cliente y clasificación (ocasional, frecuente, VIP) - integración grupal.
+
+- src/proyecto/modelos/Pedido.java: Entidad de pedidos, modalidades de entrega, montos y estados 
+
+- src/proyecto/dao/ClienteDAO.java: Persistencia, listado y clasificación de clientes.
+
+- src/proyecto/dao/PedidoDAO.java: Gestión de pedidos, detalles de pedido, pagos y reclamos.
+
+- src/proyecto/dao/VentaDAO.java: Registro de ventas y validación de cupones integrada con control de stock.
+
+- src/proyecto/vistas/tienda/TiendaVirtualForm.java: Interfaz de tienda virtual, carrito, cálculo de envío/total, pedidos y reclamos.
+
+BASE DE DATOS (MÓDULO 3):
+- Tablas principales: pedidos, pedido_detalle, pagos_tienda, reclamos, clientes.
+- Datos cargados: Pedidos de los últimos 2 meses cubriendo las modalidades de entrega solicitadas, detalles, pagos y reclamos.
+
+-------------------------------------------------------------------------
+MÓDULO 4: PROMOCIONES, CUPONES Y REPORTES
+AUTOR PRINCIPAL: Aguirre Gutiérrez Kristel de los Ángeles
+-------------------------------------------------------------------------
+ARCHIVOS JAVA:
+- src/proyecto/vistas/promociones/RegistroPromocionForm.java: Formulario de registro/configuración de promociones.
+
+- src/proyecto/vistas/promociones/promociones.java: Interfaz de gestión de promociones y vigencias.
+
+- src/proyecto/vistas/promociones/cupones.java: Interfaz de gestión de cupones de descuento.
+
+- src/proyecto/vistas/promociones/reportes.java: Interfaz de reportes estadísticos y gráficos.
+
+- src/proyecto/vistas/promociones/reportesProductosClientes.java: Interfaz de reportes de productos más/menos vendidos y clientes top.
+
+- src/proyecto/vistas/promociones/documentosReportes.java: Interfaz de generación/consulta de comprobantes, resúmenes y reportes.
+
+LIBRERÍAS ASOCIADAS AL MÓDULO 4 / INTERFACES:
+- Absolute Layout (AbsoluteLayout.jar): Librería incorporada desde NetBeans para el diseño de formularios.
+- jfreechart-1.5.6.jar (carpeta lib/ y jfreechart-1.5): Librería incorporada para gráficos/reportes.
+
+BASE DE DATOS (MÓDULO 4):
+- Tablas principales: promociones, promocion_detalle, cupones.
+- Datos cargados: Promociones y cupones configurados para las pruebas y simulación del sistema.
+
+-------------------------------------------------------------------------
+SEGURIDAD, ACCESO POR ROLES Y MENÚ PRINCIPAL
+AUTOR: Zeballos Zelada Jhoel
+-------------------------------------------------------------------------
+ARCHIVOS JAVA:
+- src/proyecto/modelos/Usuario.java: Entidad de usuario del sistema (credenciales, rol y estado activo).
+
+- src/proyecto/dao/UsuarioDAO.java: Autenticación y CRUD de usuarios en MariaDB.
+
+- src/proyecto/vistas/LoginForm.java: Pantalla de inicio de sesión del sistema.
+
+- src/proyecto/vistas/MenuPrincipalForm.java: Menú principal con habilitación/bloqueo de módulos según rol (ADMINISTRADOR, ALMACEN, ANFITRION, TIENDA, COMERCIAL).
+
+- src/proyecto/vistas/GestionUsuariosForm.java: Interfaz de administración (CRUD) de usuarios y roles.
+
+BASE DE DATOS (SEGURIDAD):
+- Tablas principales: usuarios.
+- Datos cargados: Cuentas de usuario configuradas para los distintos roles del sistema.
+
+-------------------------------------------------------------------------
+ARCHIVOS COMUNES Y TRABAJO GRUPAL (INTEGRACIÓN Y MÓDULO 3)
+-------------------------------------------------------------------------
+- src/proyecto/conexion/ConexionBD.java: Conexión centralizada a MariaDB (usada por todo el sistema).
+- sql/01_esquema.sql y sql/02_datos.sql: Estructura de base de datos y datos cargados según las diapositivas unificados y revisados para la integración.
+- Módulo 3 (Tienda Virtual, Clientes y Pedidos): Realizado de forma conjunta entre Zeballos Zelada Jhoel, Garcia Cruz Carla y Aguirre Gutiérrez Kristel de los Ángeles tras la salida del compañero asignado originalmente a ese módulo, unificando modelos, DAOs y TiendaVirtualForm.
+- Librerías en lib/: mariadb-java-client-3.3.3.jar (conectividad MariaDB), openpdf-1.3.39.jar y librerías incorporadas de las vistas/gráficos (Absolute Layout y jfreechart-1.5.6.jar).
+*************************************************************************
